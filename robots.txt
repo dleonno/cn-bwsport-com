@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dleonno.github.io/cn-bwsport-com/sitemap.xml

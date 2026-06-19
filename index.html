@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝威体育 · 专题介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fff4e0 0%, #fde9cf 45%, #f8dbb4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.2rem;
+            line-height: 1.6;
+            color: #3a2e22;
+        }
+
+        .container {
+            max-width: 1020px;
+            width: 100%;
+        }
+
+        /* 杂志封面感 hero */
+        .hero {
+            background: linear-gradient(135deg, #f7ede1, #f2ddc0);
+            border-radius: 48px 48px 24px 24px;
+            padding: 3.8rem 2.5rem 3rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 20px 40px -12px rgba(160, 100, 50, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(235, 195, 140, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #4b3825;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .subline {
+            font-size: 1.2rem;
+            color: #5e4a33;
+            margin-top: 0.8rem;
+            max-width: 600px;
+            border-left: 4px solid #bf8f62;
+            padding-left: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .badge-set {
+            margin-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-set span {
+            background: rgba(255, 245, 230, 0.7);
+            backdrop-filter: blur(2px);
+            padding: 0.3rem 1.1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #624b32;
+            border: 1px solid #dbbd9b;
+        }
+
+        /* 卡片 */
+        .card {
+            background: #fffffffa;
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 2.2rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 28px rgba(140, 95, 55, 0.10), 0 2px 6px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.1s;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 36px rgba(130, 80, 40, 0.12);
+        }
+
+        .card h2 {
+            font-size: 1.7rem;
+            font-weight: 550;
+            color: #4f3823;
+            border-bottom: 2px solid #e9d7c2;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #5a422c;
+            margin: 1.2rem 0 0.5rem;
+        }
+
+        .card p {
+            margin-bottom: 0.9rem;
+            color: #3f3223;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 0.8rem 0 0.3rem;
+        }
+
+        .card li {
+            padding: 0.25rem 0 0.25rem 1.5rem;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "·";
+            position: absolute;
+            left: 0.2rem;
+            color: #b9865a;
+            font-weight: 700;
+            font-size: 1.4rem;
+            line-height: 1.4;
+        }
+
+        .inline-link {
+            color: #8b5f38;
+            background: linear-gradient(to right, #f4e9db, #f4e9db) no-repeat left 90% / 100% 0.3em;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0 0.1rem;
+            transition: background 0.15s;
+        }
+
+        .inline-link:hover {
+            background: linear-gradient(to right, #dbbd9b, #dbbd9b) no-repeat left 90% / 100% 0.3em;
+            color: #4d311c;
+        }
+
+        /* 链接按钮（圆角按钮感） */
+        .cta-outro {
+            background: #fffcf7;
+            border-radius: 80px;
+            padding: 1.5rem 2.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(140, 90, 45, 0.08);
+            margin-top: 0.5rem;
+            border: 1px solid #ebdccc;
+            transition: 0.15s;
+        }
+
+        .cta-outro:hover {
+            background: #fcf2e3;
+            border-color: #c9ab86;
+            box-shadow: 0 6px 18px rgba(140, 80, 30, 0.12);
+        }
+
+        .cta-outro a {
+            text-decoration: none;
+            font-weight: 550;
+            font-size: 1.08rem;
+            background: transparent;
+            color: #563e25;
+            padding: 0.25rem 0.1rem;
+            border-radius: 0;
+        }
+
+        .cta-outro a:hover {
+            color: #2f1f0f;
+        }
+
+        .cta-outro .arrow {
+            font-size: 1.3rem;
+            color: #a47a52;
+        }
+
+        /* 底部 */
+        .footer-note {
+            margin-top: 2rem;
+            color: #816b54;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            border-top: 1px solid #dccbbc;
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* 响应式 */
+        @media (max-width: 720px) {
+            body { padding: 1.2rem 0.8rem; }
+            .hero { padding: 2.5rem 1.5rem 2rem; border-radius: 32px; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero .subline { font-size: 1rem; }
+            .card { padding: 1.8rem 1.5rem; border-radius: 24px; }
+            .card h2 { font-size: 1.4rem; }
+            .cta-outro { padding: 1rem 1.6rem; flex-wrap: wrap; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero .badge-set span { font-size: 0.8rem; padding: 0.2rem 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HERO 横幅背景 -->
+    <div class="hero">
+        <h1>宝威体育 · 信息触点</h1>
+        <div class="subline">日常查询 · 对照 · 延伸阅读 —— 在体育资讯中建立自己的参照系</div>
+        <div class="badge-set">
+            <span>🏀 赛程简录</span>
+            <span>📊 数据对照</span>
+            <span>📰 专题摘要</span>
+            <span>🔍 背景补注</span>
+        </div>
+    </div>
+
+    <!-- 三段自然介绍 + 延伸阅读角度 -->
+    <div class="card">
+        <h2>从一次查询开始</h2>
+        <p>关注体育动态的人，往往不止于看比分。查阅联赛排名、核对球员效率值、对比不同赛区的节奏差异——这些动作构成了一种日常的信息习惯。<a href="https://cn-bwsport.com" class="inline-link">宝威体育</a> 在内容组织上倾向于提供条目清晰的赛程与数据界面，方便使用者快速定位需要对照的数值。无论是欧洲足球的积分走势，还是北美篮球的进阶统计，页面布局都围绕“可查性”展开，减少无关干扰，让查询本身更有效率。</p>
+        <p>对于经常要横向对比多个赛季或不同联赛的用户，这种信息密度适中的呈现方式，能帮助维持注意力的稳定，不被过度视觉化的编排打乱节奏。</p>
+    </div>
+
+    <div class="card">
+        <h2>对照与背景的延伸</h2>
+        <p>体育讨论中常出现“印象流”与“数据偏移”的脱节。当我们需要验证某个印象是否准确，就需要一个可靠的信息锚点。从球队近期得失分到球员出场时间分布，<a href="https://cn-bwsport.com" class="inline-link">宝威体育</a> 提供的结构化摘要可以当作核实的基础层。但更重要的是，它鼓励使用者进一步追问：为什么某项数据会变化？关键球员的伤病记录如何影响战术？这一层延伸阅读的价值往往高于孤立数据。</p>
+        <p>杂志式的模块编排恰好适合这种阶梯式阅读——先查核心数字，再读背景简述，最后形成自己的判断。这也是本页希望传递的阅读节奏。</p>
+        <ul>
+            <li>联赛积分与即时排名表</li>
+            <li>球队近五场走势与得失分差</li>
+            <li>球员效率值、投篮热区等进阶维度</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>精简信息流中的 FAQ 摘要</h2>
+        <p>根据常见查询习惯，以下归纳几个典型的关注点，方便快速对照：</p>
+        <h3>赛程与时间线</h3>
+        <p>主流足球、篮球联赛的下一轮对阵及开赛时间，通常以周为单位更新。建议优先关注杯赛与联赛交替时期的赛程密度，避免漏看关键轮次。</p>
+        <h3>数据口径说明</h3>
+        <p>不同平台对“助攻”“失误”等统计的定义可能存在细微差别。<a href="https://cn-bwsport.com" class="inline-link">宝威体育</a> 在相关页面会标注统计来源与计算方式，阅读时留意注释有助于减少误读。</p>
+        <h3>延伸阅读方向</h3>
+        <p>如果某场比赛复盘引起兴趣，可以顺藤摸瓜查阅球队近期阵容变动、教练战术习惯，甚至跨联赛的风格对比。这种从单一数据点发散出去的阅读路径，正是杂志专题式内容的特点。</p>
+    </div>
+
+    <!-- 页尾访问提示 —— 自然嵌入链接 -->
+    <div style="text-align: center; margin: 2.8rem 0 1.2rem;">
+        <div class="cta-outro">
+            <span>了解更多背景与日常对照资料 →</span>
+            <a href="https://cn-bwsport.com">宝威体育</a>
+            <span class="arrow">↗</span>
+        </div>
+        <p style="margin-top: 1.2rem; color: #6c5540; font-size: 0.95rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            适合在分析、阅读或讨论时作为信息锚点，保持客观参照。
+        </p>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>© 信息索引 · 专题内容</span>
+        <span>方向：日常查询 / 对照 / 延伸</span>
+    </div>
+
+</div>
+</body>
+</html>
